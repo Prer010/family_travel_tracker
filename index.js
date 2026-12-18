@@ -14,16 +14,20 @@ env.config();
 const app = express();
 const port = process.env.SERVER_PORT || 8080;
 
-// Database connection for Supabase
-const db = new pg.Client({
+// Database connection pool for Neon PostgreSQL
+const db = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: {
     rejectUnauthorized: false
   }
 });
 
-db.connect()
-  .then(() => console.log('Connected to Supabase PostgreSQL'))
+db.on("error", (err) => {
+  console.error("Unexpected database pool error:", err);
+});
+
+db.query("SELECT 1")
+  .then(() => console.log('Connected to Neon PostgreSQL'))
   .catch(err => console.error('Database connection error:', err));
 
 app.use(bodyParser.json());

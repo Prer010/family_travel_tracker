@@ -19,6 +19,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27",
     "bcrypt": "^5.1.1",
     "body-parser": "^1.20.2",
     "dotenv": "^17.2.3",
